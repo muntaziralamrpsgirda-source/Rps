@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regional Public School, Girda (Jokihat) | NUR to 10th</title>
+<style>
+  /* ===== RESET & VARIABLES ===== */
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+  :root {
+    --primary: #0b3d91;
+    --primary-dark: #06245a;
+    --accent: #f4a900;
+    --accent-dark: #d18f00;
+    --light: #f4f7f6;
+    --text: #2d3748;
+    --muted: #718096;
+    --white: #ffffff;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(11, 61, 145, 0.08);
+    --transition: all 0.3s ease;
+  }
+  html { scroll-behavior: smooth; }
+  body { color: var(--text); line-height: 1.7; background: var(--white); overflow-x: hidden; }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+  /* ===== TOP BAR ===== */
+  .topbar { background: var(--primary-dark); color: #dbe6f5; font-size: 0.85rem; padding: 10px 0; }
+  .topbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .topbar a:hover { color: var(--accent); }
+  .topbar span { margin-right: 20px; display: inline-flex; align-items: center; gap: 5px;}
+  .topbar .time-badge { background: rgba(255,255,255,0.1); padding: 4px 12px; border-radius: 20px; font-weight: 500;}
+
+  /* ===== HEADER (CSS ONLY MOBILE MENU) ===== */
+  header { position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.98); box-shadow: 0 2px 20px rgba(0,0,0,0.05); }
+  .nav-wrapper { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+  .logo { display: flex; align-items: center; gap: 15px; }
+  .logo-icon { width: 60px; height: 60px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 800; font-size: 1.2rem; flex-shrink: 0; box-shadow: var(--shadow); }
+  .logo-text h1 { font-size: 1.2rem; color: var(--primary); line-height: 1.2; font-weight: 700; }
+  .logo-text p { font-size: 0.75rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; font-weight: 500;}
+
+  nav ul { display: flex; gap: 8px; align-items: center;}
+  nav a { padding: 10px 16px; border-radius: 8px; font-weight: 500; font-size: 0.95rem; transition: var(--transition); }
+  nav a:hover, nav a.active { background: var(--primary); color: var(--white); }
+  .nav-cta { background: var(--accent); color: var(--primary-dark) !important; font-weight: 700 !important; box-shadow: 0 4px 15px rgba(244,169,0,0.3);}
+  .nav-cta:hover { background: var(--accent-dark) !important; color: var(--white) !important; }
+
+  /* Mobile Menu Toggle (Hidden Checkbox) */
+  .menu-toggle { display: none; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 10px; }
+  .hamburger span { width: 25px; height: 3px; background: var(--primary); border-radius: 3px; transition: var(--transition); }
+
+  /* ===== HERO SECTION ===== */
+  .hero { position: relative; min-height: 80vh; display: flex; align-items: center; background: linear-gradient(135deg, rgba(11,61,145,0.95), rgba(6,36,90,0.85)), url('assembly.jpg') center/cover; background-color: var(--primary-dark); color: var(--white); text-align: center; }
+  .hero-content { max-width: 850px; margin: 0 auto; padding: 80px 20px; position: relative; z-index: 2; }
+  .hero .tag { display: inline-block; background: rgba(244,169,0,0.2); color: var(--accent); padding: 8px 22px; border-radius: 30px; font-size: 0.85rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 25px; border: 1px solid rgba(244,169,0,0.4); }
+  .hero h2 { font-size: 3.2rem; line-height: 1.2; margin-bottom: 20px; font-weight: 800; }
+  .hero h2 span { color: var(--accent); }
+  .hero p { font-size: 1.15rem; color: #dbe6f5; margin-bottom: 40px; max-width: 700px; margin-inline: auto; }
+  
+  .btn-group { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 36px; border-radius: 50px; font-weight: 600; font-size: 1rem; transition: var(--transition); border: 2px solid transparent; cursor: pointer; }
+  .btn-primary { background: var(--accent); color: var(--primary-dark); }
+  .btn-primary:hover { background: var(--accent-dark); color: var(--white); }
+  .btn-outline { border-color: var(--white); color: var(--white); }
+  .btn-outline:hover { background: var(--white); color: var(--primary); }
+
+  /* ===== NOTICE BOARD ===== */
+  .notice-board { background: var(--accent); color: var(--primary-dark); padding: 15px 0; overflow: hidden; display: flex; align-items: center; }
+  .notice-title { background: var(--primary-dark); color: var(--white); padding: 8px 20px; font-weight: 700; white-space: nowrap; border-radius: 5px; margin-right: 20px; z-index: 2;}
+  .marquee { white-space: nowrap; overflow: hidden; box-sizing: border-box; width: 100%; }
+  .marquee span { display: inline-block; padding-left: 100%; animation: marquee 25s linear infinite; font-weight: 600; font-size: 1.05rem; }
+  @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 90px 0; }
+  .section-head { text-align: center; max-width: 750px; margin: 0 auto 60px; }
+  .section-head .eyebrow { color: var(--accent-dark); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; display: block; margin-bottom: 10px;}
+  .section-head h2 { font-size: 2.4rem; color: var(--primary); margin-bottom: 15px; font-weight: 800; }
+  .section-head p { color: var(--muted); font-size: 1.05rem; }
+
+  /* ===== ABOUT ===== */
+  .about { background: var(--light); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-img { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); position: relative; background: #ccc; }
+  .about-img img { width: 100%; height: 450px; object-fit: cover; }
+  .about-img::after { content: "Green Campus"; position: absolute; bottom: 20px; left: 20px; background: var(--accent); color: var(--primary-dark); padding: 12px 24px; border-radius: 8px; font-weight: 700; }
+  .about-text h3 { font-size: 1.9rem; color: var(--primary); margin-bottom: 20px; font-weight: 700; }
+  .about-text p { color: var(--muted); margin-bottom: 20px; font-size: 1.05rem; }
+  
+  /* ===== FACILITIES ===== */
+  .facilities { background: var(--white); }
+  .fac-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+  .fac-card { background: var(--light); padding: 30px 20px; border-radius: var(--radius); text-align: center; border-bottom: 4px solid transparent; }
+  .fac-card:hover { box-shadow: var(--shadow); border-bottom-color: var(--accent); }
+  .fac-icon { font-size: 2.5rem; margin-bottom: 15px; display: inline-block; }
+  .fac-card h4 { color: var(--primary); font-size: 1.15rem; margin-bottom: 10px; }
+  .fac-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+
+  /* ===== RESULT LINK SECTION ===== */
+  .result-link-section { background: var(--primary); padding: 60px 0; text-align: center; color: var(--white); }
+  .result-link-section h2 { font-size: 2rem; margin-bottom: 15px; }
+  .result-link-section p { margin-bottom: 30px; color: #dbe6f5; font-size: 1.05rem;}
+  .result-btn { background: var(--accent); color: var(--primary-dark); padding: 15px 40px; font-size: 1.1rem; font-weight: 700; border-radius: 50px; text-decoration: none; display: inline-block; border: none; cursor: pointer;}
+  .result-btn:hover { background: var(--white); color: var(--primary); }
+
+  /* ===== GALLERY ===== */
+  .gallery { background: var(--light); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .gallery-item { border-radius: var(--radius); overflow: hidden; position: relative; height: 280px; box-shadow: var(--shadow); background: #ccc; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+  
+  /* ===== FOOTER ===== */
+  footer { background: var(--primary-dark); color: #c5d3ea; padding: 70px 0 0; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 40px; padding-bottom: 50px; }
+  footer h4 { color: var(--white); font-size: 1.15rem; margin-bottom: 22px; position: relative; padding-bottom: 12px; }
+  footer h4::after { content: ""; position: absolute; left: 0; bottom: 0; width: 40px; height: 3px; background: var(--accent); border-radius: 3px; }
+  footer p, footer li { font-size: 0.95rem; margin-bottom: 12px; }
+  footer a:hover { color: var(--accent); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding: 25px 0; text-align: center; font-size: 0.9rem; }
+  
+  /* ===== WHATSAPP FLOAT ===== */
+  .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 4px 15px rgba(37,211,102,0.4); z-index: 1000; }
+  .whatsapp-float:hover { color: white; }
+
+  /* ===== RESPONSIVE (Pure CSS Menu) ===== */
+  @media (max-width: 992px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .hero h2 { font-size: 2.6rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid > div:first-child { grid-column: span 2; }
+  }
+  @media (max-width: 768px) {
+    .topbar .time-badge { display: none; }
+    .hamburger { display: flex; }
+    nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--white); max-height: 0; overflow: hidden; transition: max-height 0.3s ease; box-shadow: var(--shadow); }
+    nav ul { flex-direction: column; padding: 20px; gap: 10px; }
+    nav a { display: block; text-align: center; }
+    
+    /* Checkbox Hack for CSS Menu */
+    .menu-toggle:checked ~ nav { max-height: 400px; }
+    .menu-toggle:checked ~ .hamburger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-toggle:checked ~ .hamburger span:nth-child(2) { opacity: 0; }
+    .menu-toggle:checked ~ .hamburger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .footer-grid { grid-template-columns: 1fr; text-align: center;}
+    .footer-grid > div:first-child { grid-column: span 1; }
+    footer h4::after { left: 50%; transform: translateX(-50%); }
+    .about-img img { height: 300px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container">
+    <div>
+      <span>📞 <a href="tel:7070426462">7070426462</a></span>
+      <span>✉️ <a href="mailto:muntaziralamrpsgirda@gmail.com">muntaziralamrpsgirda@gmail.com</a></span>
+    </div>
+    <div>
+      <span class="time-badge">🕘 Saturday to Thursday: 8:00 AM – 3:00 PM</span>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container nav-wrapper">
+    <div class="logo">
+      <div class="logo-icon">RPS</div>
+      <div class="logo-text">
+        <h1>Regional Public School</h1>
+        <p>Girda, Jokihat • NUR to 10th</p>
+      </div>
+    </div>
+    
+    <!-- Checkbox for Mobile Menu (Bina JS ke) -->
+    <input type="checkbox" id="menu-btn" class="menu-toggle">
+    <label for="menu-btn" class="hamburger">
+      <span></span><span></span><span></span>
+    </label>
+
+    <nav id="nav">
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#result-link" class="nav-cta">📄 Check Result</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO SECTION (Assembly Photo) -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="tag">✨ Admissions Open 2026–27 ✨</span>
+    <h2>Shaping Bright Minds,<br>Building <span>Better Futures</span></h2>
+    <p>Regional Public School, Girda (Ward No-09, Jokihat) — Providing quality education from <strong>Nursery to Class 10th</strong> with experienced teachers and strong moral values.</p>
+    <div class="btn-group">
+      <a href="#result-link" class="btn btn-primary">📄 Check Result</a>
+      <a href="tel:7070426462" class="btn btn-outline">📞 Call Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICE BOARD -->
+<div class="notice-board">
+  <div class="container" style="display:flex; align-items:center; width:100%;">
+    <div class="notice-title">📢 Latest News</div>
+    <div class="marquee">
+      <span>Admissions are open for the session 2026-27 (NUR to 10th). Limited seats available. &nbsp; | &nbsp; Annual Examination Results will be available on the Result Portal soon. &nbsp; | &nbsp; Annual Sports Day will be held on 15th January 2027.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT SECTION (Plants Photo) -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img">
+        <!-- Photo: plants.jpg -->
+        <img src="plants.jpg" alt="Green Campus of Regional Public School">
+      </div>
+      <div class="about-text">
+        <span class="eyebrow">About Our School</span>
+        <h3>Nurturing Excellence in Girda, Jokihat</h3>
+        <p>Regional Public School, Girda is a premier co-educational institution located at <strong>Ward No-09, Jokihat</strong>. We are dedicated to the holistic development of every child — from Nursery to Class 10th.</p>
+        <p>Our campus is designed to provide a safe, green, and inspiring environment where students can grow academically, socially, and morally.</p>
+        <ul style="margin-top:20px; font-weight:500;">
+          <li style="margin-bottom:10px;">✅ Classes from Nursery to 10th</li>
+          <li style="margin-bottom:10px;">✅ Experienced and caring teachers</li>
+          <li style="margin-bottom:10px;">✅ Safe, green campus environment</li>
+          <li style="margin-bottom:10px;">✅ Focus on discipline & moral values</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES SECTION (Sabhi Suwidhayein) -->
+<section class="facilities" id="facilities">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Our Facilities</span>
+      <h2>Sabhi Prakar Ki Suwidhayein</h2>
+      <p>Hum bachcho ke sarvangeen vikas ke liye sabhi modern aur zaroori suwidhayein pradan karte hain.</p>
+    </div>
+    <div class="fac-grid">
+      <div class="fac-card">
+        <span class="fac-icon">🏫</span>
+        <h4>Smart Classrooms</h4>
+        <p>Digital boards aur modern tarike se padhai.</p>
+      </div>
+      <div class="fac-card">
+        <span class="fac-icon">🔬</span>
+        <h4>Science Lab</h4>
+        <p>Physics, Chemistry aur Biology ke practicals ke liye lab.</p>
+      </div>
+      <div class="fac-card">
+        <span class="fac-icon">💻</span>
+        <h4>Computer Lab</h4>
+        <p>Bachcho ko computer sikhane ke liye alag lab.</p>
+      </div>
+      <div class="fac-card">
+        <span class="fac-icon">📚</span>
+        <h4>Library</h4>
+        <p>Gyanvardhak kitabon aur competitive books ka collection.</p>
+      </div>
+      <div class="fac-card">
+        <span class="fac-icon">⚽</span>
+        <h4>Sports & Playground</h4>
+        <p>Khel-kood aur physical fitness ke liye bada maidan.</p>
+      </div>
+      <div class="fac-card">
+        <span class="fac-icon">🚌</span>
+        <h4>Safe Transport</h4>
+        <p>Door ke ilaqon se aane wale bachcho ke liye school bus.</p>
+      </div>
+      <div class="fac-card">
+        <span class="fac-icon">💧</span>
+        <h4>RO Drinking Water</h4>
+        <p>Bachcho ke liye shudh aur thanda peene ka pani.</p>
+      </div>
+      <div class="fac-card">
+        <span class="fac-icon">🚑</span>
+        <h4>First Aid</h4>
+        <p>Kisi bhi emergency ke liye medical first aid box.</p>
+      </div>
+      <div class="fac-card">
+        <span class="fac-icon">📹</span>
+        <h4>CCTV Security</h4>
+        <p>Puri school CCTV cameras se monitor ki jati hai.</p>
+      </div>
+      <div class="fac-card">
+        <span class="fac-icon">🎨</span>
+        <h4>Art & Craft Room</h4>
+        <p>Bachcho ki creativity badhane ke liye activity room.</p>
+      </div>
+      <div class="fac-card">
+        <span class="fac-icon">🌳</span>
+        <h4>Green Campus</h4>
+        <p>Ped-paudhe aur saaf-suthre mahaul ke sath padhai.</p>
+      </div>
+      <div class="fac-card">
+        <span class="fac-icon">👨‍🏫</span>
+        <h4>Experienced Teachers</h4>
+        <p>Har bachche par dhyan dene wale anubhavi shikshak.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT LINK SECTION (Future Link) -->
+<section class="result-link-section" id="result-link">
+  <div class="container">
+    <h2>📄 Check Examination Result</h2>
+    <p>Examination ke result dekhne ke liye niche diye gaye button par click karein.</p>
+    <!-- Jab future mein result link banega, toh neeche '#' ki jagah apna link daal dein -->
+    <a href="#" class="result-btn">Click Here to Check Result</a>
+    <p style="margin-top: 15px; font-size: 0.9rem; color: #f4a900;">(Note: Result Portal will be activated soon)</p>
+  </div>
+</section>
+
+<!-- GALLERY SECTION (All 3 Photos) -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Campus Life</span>
+      <h2>Moments at RPS Girda</h2>
+      <p>A glimpse of learning, celebration, and friendship on our campus.</p>
+    </div>
+    <div class="gallery-grid">
+      <!-- Photo 1: Assembly -->
+      <div class="gallery-item">
+        <img src="assembly.jpg" alt="Morning Assembly">
+      </div>
+      <!-- Photo 2: Plants -->
+      <div class="gallery-item">
+        <img src="plants.jpg" alt="Green Campus & Plants">
+      </div>
+      <!-- Photo 3: Celebration -->
+      <div class="gallery-item">
+        <img src="celebration.jpg" alt="Celebrations & Events">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER & CONTACT -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex; align-items:center; gap:15px; margin-bottom:20px;">
+          <div class="logo-icon">RPS</div>
+          <div>
+            <h3 style="color:var(--white); font-size:1.2rem; margin:0;">Regional Public School</h3>
+            <p style="color:var(--accent); font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; margin:0;">Girda, Jokihat</p>
+          </div>
+        </div>
+        <p>Nurturing young minds from Nursery to Class 10th with quality education, moral values, and modern facilities.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Info</h4>
+        <ul>
+          <li>📍 Girda Ward No-09, Jokihat</li>
+          <li>📞 <a href="tel:7070426462">+91 7070426462</a></li>
+          <li>✉️ <a href="mailto:muntaziralamrpsgirda@gmail.com">muntaziralamrpsgirda@gmail.com</a></li>
+          <li>🕘 Saturday to Thursday: 8 AM – 3 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Regional Public School, Girda. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/917070426462" class="whatsapp-float" target="_blank">
+  💬
+</a>
+
+</body>
+  </html>
